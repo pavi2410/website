@@ -1,11 +1,12 @@
 ---
-import BlogPostPreview from "@/components/BlogPostPreview.astro";
+import WritingList from "@/components/WritingList.astro";
+import { getProfile } from "@/data/profile";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Header from "@/components/Header.astro";
+import WritingHeader from "@/components/WritingHeader.astro";
 import { getCollection } from "astro:content";
 
 export async function getStaticPaths() {
-  const allPosts = await getCollection("posts");
+  const allPosts = await getCollection("posts", ({ data }) => !data.draft);
 
   const tagToPostsMap = new Map<string, typeof allPosts>();
 
@@ -29,8 +30,9 @@ export async function getStaticPaths() {
 const { tag } = Astro.params;
 const { posts } = Astro.props;
 
-const title = `Posts tagged with "${tag}" - pavi2410's blog`;
-const description = `Explore ${posts.length} blog post${posts.length === 1 ? '' : 's'} about ${tag} by Pavitra Golchha. Topics include web development, programming, and technology.`;
+const profile = await getProfile();
+const title = `Posts tagged with "${tag}" - ${profile.alias}'s blog`;
+const description = `Explore ${posts.length} blog post${posts.length === 1 ? "" : "s"} about ${tag} by ${profile.name}. Topics include web development, programming, and technology.`;
 const permalink = `/blog/tag/${tag}`;
 ---
 
@@ -38,15 +40,11 @@ const permalink = `/blog/tag/${tag}`;
   title={title}
   description={description}
   permalink={permalink}
-  keywords={`${tag}, blog, pavi2410, Pavitra Golchha`}
+  keywords={`${tag}, blog, ${profile.alias}, ${profile.name}`}
   noindex={true}
 >
-  <Header />
-  <div class="container mx-auto max-w-prose space-y-8 my-16">
-    <h1 class="text-4xl font-bold mb-4">Posts tagged with "{tag}"</h1>
-    <p class="text-lg opacity-80 mb-8">{posts.length} post{posts.length === 1 ? '' : 's'} found</p>
-    <section class="flex flex-col gap-4 divide-y divide-neutral-500/50">
-      {posts.map((post) => <BlogPostPreview post={post} />)}
-    </section>
+  <div class="writing">
+    <WritingHeader />
+    <WritingList posts={posts} tag={tag} />
   </div>
 </BaseLayout>

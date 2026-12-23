@@ -6,6 +6,7 @@ import Stickers from "@/components/home/Stickers.astro";
 import { getCollection } from "astro:content";
 import "@/styles/collage.css";
 import { getProfile } from "@/data/profile";
+import {postArt} from "@/data/writing";
 import catalog from "@/data/projects.json";
 
 const profile = await getProfile();
@@ -37,7 +38,6 @@ const dates = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
   timeZone: "UTC",
 });
-const covers = ["rocket.jpg", "clock_motion.png", "text.png"];
 ---
 
 <BaseLayout
@@ -116,13 +116,13 @@ const covers = ["rocket.jpg", "clock_motion.png", "text.png"];
     <section>
       <h2>Lately, I’ve been writing about…</h2>
       <div class="covers">
-        {posts.map(({ id, data }, i) => (
+        {posts.map(({ id, data }) => (
           <a href={`/blog/${id}/`}>
             <time datetime={data.publishDate.toISOString()}>
               {dates.format(data.publishDate)}
             </time>
             <span>{data.title}</span>
-            <img src={"/collage/" + covers[i]} alt="" loading="lazy" />
+            <img src={"/collage/" + postArt(id).image} alt="" loading="lazy" />
           </a>
         ))}
       </div>

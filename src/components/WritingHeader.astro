@@ -1,0 +1,20 @@
+---
+import ThemeChain from "@/components/home/ThemeChain.astro";
+import { getProfile } from "@/data/profile";
+import "@/styles/collage.css";
+import "@/styles/writing.css";
+const { alias } = await getProfile();
+const prefix = alias.replace(/\d+$/, "");
+---
+
+<header class="writing-head">
+  <nav aria-label="Blog">
+    <a href="/" class="signature">
+      {prefix}
+      <span>{alias.slice(prefix.length)}</span>
+    </a>
+    <a href="/blog/">Writing</a>
+    <a href="/blog/rss.xml">RSS</a>
+  </nav>
+  <ThemeChain />
+</header>

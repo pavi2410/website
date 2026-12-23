@@ -1,41 +1,30 @@
 ---
-import {
-  formatDate,
-  getReadingTime,
-  pickColorByHash,
-  pickColorGradientByHash,
-  pickItemByHash,
-  strHash,
-} from "@/util";
+import { formatDate, getReadingTime } from "@/util";
 import BaseLayout from "./BaseLayout.astro";
-import Header from "@/components/Header.astro";
+import WritingHeader from "@/components/WritingHeader.astro";
 import type { CollectionEntry } from "astro:content";
-import { Icon } from "astro-icon/components";
 import TableOfContents from "@/components/TableOfContents";
 import CopyToMarkdown from "@/components/CopyToMarkdown";
 import ShareButtons from "@/components/ShareButtons.astro";
 import CodeCopy from "@/components/CodeCopy.astro";
-
+import { getProfile } from "@/data/profile";
+import { postArt } from "@/data/writing";
 export interface Props {
+  id: string;
   frontmatter: CollectionEntry<"posts">["data"];
   headings?: { depth: number; slug: string; text: string }[];
   rawContent?: string;
 }
-
 const {
+  id,
   frontmatter: { title, excerpt, publishDate, quickLinks, tags },
   rawContent,
+  headings = [],
 } = Astro.props;
-
+const { name } = await getProfile();
+const { image, color } = postArt(id);
 const permalink = Astro.url.pathname;
-const fullUrl = new URL(permalink, Astro.site || "https://pavi2410.com").href;
-const heroImage = "";
-const alt = "";
-const keywords = tags.join(", ");
-const readingTime = rawContent ? getReadingTime(rawContent) : null;
-
-// Get headings for TOC
-const headings = Astro.props.headings || [];
+const fullUrl = new URL(permalink, Astro.site).href;
 ---
 
 <BaseLayout
@@ -43,214 +32,57 @@ const headings = Astro.props.headings || [];
   description={excerpt}
   permalink={permalink}
   publishDate={publishDate}
-  keywords={keywords}
+  keywords={tags.join(", ")}
   type="article"
 >
-  <Header />
-
-  <!-- Mobile TOC: sticky below main header -->
-  <div
-    class="xl:hidden sticky top-0 pt-[4.5rem] z-40 bg-neutral-50/95 dark:bg-neutral-950/95 backdrop-blur border-b border-neutral-200 dark:border-neutral-800"
-  >
-    <TableOfContents client:load headings={headings} collapsible />
-  </div>
-
-  <div class="blog-container">
-    <article
-      class="prose prose-lg dark:prose-invert max-lg:mx-8 mt-8 xl:mt-28 mb-16 max-w-prose"
-    >
-      <header
-        class="text-left pb-10 border-b border-neutral-200 dark:border-neutral-800 mb-10"
-      >
-        {
-          heroImage && (
-            <img
-              width="720"
-              height="420"
-              class="hero-image rounded-2xl shadow-xl mb-8 mx-auto"
-              loading="lazy"
-              src={heroImage}
-              alt={alt}
-            />
-          )
-        }
-
-        {/* Tags moved to the bottom */}
-
-        <h1
-          class="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 bg-clip-text text-transparent bg-linear-to-r from-neutral-900 to-neutral-600 dark:from-white dark:to-neutral-400"
-        >
-          {title}
-        </h1>
-
-        {/* Metadata and Author */}
-        <div
-          class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-neutral-600 dark:text-neutral-400"
-        >
-          <div class="flex items-center gap-3">
-            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-left">
-              <a
-                href="https://pavi2410.com"
-                class="font-semibold text-neutral-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                >Pavitra Golchha</a
-              >
-              <span class="opacity-50 hidden sm:inline">&bull;</span>
-              <span class="flex items-center gap-1.5 opacity-80">
-                <Icon name="tabler:calendar" class="w-4 h-4" />
-                {formatDate(publishDate)}
-                {
-                  readingTime && (
-                    <>
-                      <span class="w-1 h-1 rounded-full bg-current opacity-50" />
-                      <Icon name="tabler:clock" class="w-4 h-4" />
-                      {readingTime}
-                    </>
-                  )
-                }
-              </span>
+  <div class="writing">
+    <WritingHeader />
+    <main>
+      <article class="story" style={{ "--paper": color }}>
+        <header class="story-head">
+          <a href="/blog/">← All writing</a>
+          <div class="headline">
+            <h1>{title}</h1>
+            <div class="illustration">
+              <img class="photo" src={"/collage/" + image} alt="" />
             </div>
           </div>
-
-          <div class="flex items-center gap-3 mt-4 sm:mt-0">
-            {
-              rawContent && (
-                <div class="not-prose shrink-0">
-                  <CopyToMarkdown client:load content={rawContent} />
-                </div>
-              )
-            }
+          <div class="byline">
+            <a href="/">{name}</a>
+            <time datetime={publishDate.toISOString()}>
+              {formatDate(publishDate)}
+            </time>
+            {rawContent && <span>{getReadingTime(rawContent)}</span>}
           </div>
+          <div class="resources">
+            {quickLinks?.map((link) => (
+              <a href={link.link} target="_blank" rel="noopener">
+                {link.title} ↗
+              </a>
+            ))}
+            {rawContent && <CopyToMarkdown client:load content={rawContent} />}
+          </div>
+        </header>
+        <div class="contents xl:hidden">
+          <TableOfContents client:load headings={headings} collapsible />
         </div>
-
-        {
-          quickLinks && (
-            <div class="mt-6 flex flex-wrap gap-3 not-prose pt-6 border-t border-neutral-200 dark:border-neutral-800">
-              {quickLinks.map(({ title, link }) => (
-                <a
-                  href={link}
-                  target="_blank"
-                  class="quick-link group flex items-center gap-2 rounded-xl py-2 px-4 transition-all text-sm font-bold border hover:-translate-y-0.5 backdrop-blur-sm"
-                  style={`--hue: ${pickItemByHash(
-                    [12, 27, 45, 142, 230, 200, 270, 310],
-                    strHash(title)
-                  )}`}
-                >
-                  <Icon name="tabler:link" class="w-4 h-4 opacity-70" />
-                  {title}
-                  <Icon
-                    name="tabler:external-link"
-                    class="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity ml-1"
-                  />
-                </a>
-              ))}
-            </div>
-          )
-        }
-      </header>
-      <main>
-        <CodeCopy />
-        <slot />
-
-        <ShareButtons url={fullUrl} title={title} />
-
-        {
-          tags && tags.length > 0 && (
-            <div class="mt-8 pt-8 border-t border-neutral-200 dark:border-neutral-800">
-              <h3 class="text-sm font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest mb-4">
-                Tags
-              </h3>
-              <div class="flex flex-wrap gap-2 not-prose">
-                {tags.map((tag) => (
-                  <a
-                    href={`/blog/tag/${encodeURIComponent(tag)}`}
-                    class="rounded-full text-xs font-semibold px-3 py-1 hover:scale-105 transition-transform shadow-xs"
-                    style={pickColorByHash(tag)}
-                  >
-                    #{tag}
-                  </a>
-                ))}
-              </div>
-            </div>
-          )
-        }
-      </main>
-    </article>
-
-    <!-- TOC for desktop: compact rail fixed to the right edge -->
-    <aside class="toc-aside">
-      <TableOfContents client:load headings={headings} />
-    </aside>
+        <div class="article-text prose dark:prose-invert">
+          <CodeCopy />
+          <slot />
+        </div>
+        <footer>
+          <nav class="topics" aria-label="Topics">
+            {tags.map((tag) => (
+              <a href={"/blog/tag/" + encodeURIComponent(tag) + "/"}>#{tag}</a>
+            ))}
+          </nav>
+          <ShareButtons url={fullUrl} title={title} />
+          <a href="/blog/">← All writing</a>
+        </footer>
+      </article>
+      <aside class="fixed inset-y-0 right-0 z-30 hidden h-screen w-8 xl:block">
+        <TableOfContents client:load headings={headings} />
+      </aside>
+    </main>
   </div>
 </BaseLayout>
-
-<style>
-  @reference "../styles/global.css";
-
-  .blog-container {
-    @apply mx-auto;
-  }
-
-  .toc-aside {
-    @apply hidden;
-  }
-
-  /* Desktop xl (1280px+): center the article independently of the edge TOC */
-  @media (min-width: 1280px) {
-    .blog-container {
-      @apply flex justify-center;
-    }
-
-    .toc-aside {
-      @apply fixed inset-y-0 right-0 z-30 block h-screen w-8;
-    }
-  }
-
-  /* Between lg and xl (1024px-1279px): center content only */
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    .blog-container {
-      @apply flex justify-center;
-    }
-
-    article {
-      @apply mx-8;
-    }
-  }
-
-  /* Scroll margin for anchor links - accounts for sticky headers */
-  article :global(h2[id]),
-  article :global(h3[id]),
-  article :global(h4[id]) {
-    /* Mobile: header (72px) + TOC bar (48px) + padding */
-    scroll-margin-top: 9rem;
-  }
-
-  @media (min-width: 1280px) {
-    article :global(h2[id]),
-    article :global(h3[id]),
-    article :global(h4[id]) {
-      /* Desktop: only header (56px) + padding */
-      scroll-margin-top: 5rem;
-    }
-  }
-
-  /* Playful subtle colors for quick links */
-  .quick-link {
-    background-color: oklch(0.96 0.03 var(--hue) / 0.8);
-    color: oklch(0.45 0.12 var(--hue));
-    border-color: oklch(0.8 0.08 var(--hue) / 0.5);
-  }
-
-  .quick-link:hover {
-    border-color: oklch(0.6 0.1 var(--hue) / 0.8);
-  }
-
-  :global(.dark) .quick-link {
-    background-color: oklch(0.25 0.04 var(--hue) / 0.5);
-    color: oklch(0.9 0.06 var(--hue));
-    border-color: oklch(0.5 0.1 var(--hue) / 0.6);
-  }
-
-  :global(.dark) .quick-link:hover {
-    border-color: oklch(0.6 0.15 var(--hue) / 0.8);
-  }
-</style>
