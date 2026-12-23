@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Experiments from "@/components/home/Experiments.astro";
+import ThemeChain from "@/components/home/ThemeChain.astro";
 import Stickers from "@/components/home/Stickers.astro";
 import { getCollection } from "astro:content";
 import "@/styles/collage.css";
@@ -54,13 +55,7 @@ const covers = ["rocket.jpg", "clock_motion.png", "text.png"];
         </summary>
         <p>{profile.aliasStory}</p>
       </details>
-      <button
-        class="switch"
-        type="button"
-        aria-label="Dark mode"
-        role="switch"
-        aria-checked="false"
-      ></button>
+      <ThemeChain />
     </header>
     <div class="lead" id="about">
       <div>
@@ -144,20 +139,4 @@ const covers = ["rocket.jpg", "clock_motion.png", "text.png"];
     </footer>
     <Stickers />
   </main>
-  <script>
-    const toggle = document.querySelector<HTMLButtonElement>(".switch")!;
-    const html = document.documentElement;
-    toggle.setAttribute(
-      "aria-checked",
-      String(html.classList.contains("dark")),
-    );
-    toggle.onclick = () => {
-      const dark = html.classList.toggle("dark");
-      toggle.setAttribute("aria-checked", String(dark));
-      localStorage.setItem("theme", dark ? "dark" : "light");
-      document
-        .querySelector('meta[name="theme-color"]')
-        ?.setAttribute("content", dark ? "#202123" : "#fdfdfb");
-    };
-  </script>
 </BaseLayout>

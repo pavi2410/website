@@ -1,0 +1,181 @@
+<button
+  type="button"
+  class="theme-chain"
+  role="switch"
+  aria-label="Dark mode"
+  aria-checked="false"
+  title="Pull or click to switch themes"
+>
+  <span class="pull" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      width="19"
+      height="19"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path class="moon" d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z" />
+      <g class="sun">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+      </g>
+    </svg>
+  </span>
+</button>
+
+<script>
+  const chain = document.querySelector<HTMLButtonElement>(".theme-chain")!;
+  const pull = chain.querySelector<HTMLElement>(".pull")!;
+  const html = document.documentElement;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let origin = 0;
+  let dragged = false;
+  let distance = 0;
+
+  chain.setAttribute("aria-checked", String(html.classList.contains("dark")));
+
+  function toggleTheme() {
+    const dark = html.classList.toggle("dark");
+    chain.setAttribute("aria-checked", String(dark));
+    localStorage.setItem("theme", dark ? "dark" : "light");
+    document
+      .querySelector('meta[name="theme-color"]:not([media])')
+      ?.setAttribute("content", dark ? "#202123" : "#fdfdfb");
+  }
+
+  function recoil(amount: number) {
+    pull.style.transform = "";
+    if (reduced.matches) return;
+    pull.animate(
+      [
+        { transform: `translateY(${amount}px)` },
+        { transform: "translateY(-5px) rotate(-5deg)", offset: 0.32 },
+        { transform: "translateY(2px) rotate(3deg)", offset: 0.59 },
+        { transform: "translateY(0) rotate(0)" },
+      ],
+      { duration: 410, easing: "ease-out" },
+    );
+  }
+
+  chain.onpointerdown = (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    chain.setPointerCapture(event.pointerId);
+    pull.getAnimations().forEach((animation) => animation.cancel());
+    origin = event.clientY;
+    dragged = false;
+    distance = 0;
+  };
+  chain.onpointermove = (event) => {
+    if (!chain.hasPointerCapture(event.pointerId)) return;
+    const delta = event.clientY - origin;
+    if (Math.abs(delta) > 5) dragged = true;
+    distance = Math.min(54, Math.max(0, delta));
+    pull.style.transform = `translateY(${distance}px)`;
+  };
+  chain.onpointerup = (event) => {
+    if (!chain.hasPointerCapture(event.pointerId) || !dragged) return;
+    if (distance >= 20) toggleTheme();
+    recoil(distance);
+  };
+  chain.onpointercancel = () => recoil(distance);
+  chain.onclick = (event) => {
+    // Captured drags also produce a click. Keyboard clicks have detail zero.
+    if (event.detail && dragged) return;
+    toggleTheme();
+    recoil(16);
+  };
+</script>
+
+<style>
+  .theme-chain {
+    position: relative;
+    align-self: flex-start;
+    flex: 0 0 48px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    z-index: 2;
+  }
+  .theme-chain:active {
+    cursor: grabbing;
+  }
+  .pull {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 40px;
+    border-radius: 48% 48% 46% 46% / 66% 66% 36% 36%;
+    background: radial-gradient(
+      ellipse at 32% 19%,
+      #ffb173,
+      #ff762a 39%,
+      #fa5209 76%,
+      #b73503
+    );
+    box-shadow:
+      inset 1px 1px 2px #fff9,
+      inset -2px -3px 3px #8d2a0040,
+      0 2px 0 #af3909,
+      1px 5px 6px #30160935;
+    color: #49200c;
+    transform-origin: 50% -32px;
+  }
+  .pull::before,
+  .pull::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+  }
+  .pull::before {
+    height: 110px;
+    width: 6px;
+    background:
+      radial-gradient(
+          circle at 35% 30%,
+          white,
+          #bdbdbd 22%,
+          #625f59 47%,
+          transparent 53%
+        )
+        center bottom/6px 7px repeat-y,
+      linear-gradient(#868581, #868581) center/1px 100% no-repeat;
+    filter: drop-shadow(1px 1px 1px #29200e30);
+  }
+  .pull::after {
+    width: 11px;
+    height: 6px;
+    margin-bottom: -1px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #555, #dedddb 30%, #999 65%, #444);
+  }
+  .pull svg {
+    margin-top: 3px;
+  }
+  .sun,
+  [aria-checked="true"] .moon {
+    display: none;
+  }
+  [aria-checked="true"] .sun {
+    display: block;
+  }
+  [aria-checked="true"] .pull {
+    color: #442200;
+    background: radial-gradient(
+      ellipse at 32% 19%,
+      #fff9c5,
+      #ffbd40 48%,
+      #ff7419
+    );
+    box-shadow:
+      0 0 26px #ffa62a5c,
+      inset 1px 1px 2px #fff9,
+      0 2px 0 #b44504;
+  }
+</style>
