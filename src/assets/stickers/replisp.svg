@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 98">
+  <circle
+    cx="49"
+    cy="49"
+    r="45"
+    fill="#194ede"
+    stroke="white"
+    stroke-width="7"
+  />
+  <text
+    x="49"
+    y="62"
+    fill="white"
+    text-anchor="middle"
+    font-size="43"
+    font-family="Georgia"
+    font-weight="bold"
+  >
+    (λ)
+  </text>
+  <text
+    x="49"
+    y="77"
+    text-anchor="middle"
+    fill="white"
+    font-size="10"
+    font-family="monospace"
+  >
+    REPLisp
+  </text>
+</svg>

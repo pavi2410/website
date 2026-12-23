@@ -159,31 +159,5 @@ const covers = ["rocket.jpg", "clock_motion.png", "text.png"];
         .querySelector('meta[name="theme-color"]')
         ?.setAttribute("content", dark ? "#202123" : "#fdfdfb");
     };
-    const note = document.querySelector<HTMLElement>("[data-drag]")!;
-    let x = 0,
-      y = 0;
-    note.onpointerdown = (e) => {
-      note.setPointerCapture(e.pointerId);
-      const startX = e.clientX,
-        startY = e.clientY,
-        rect = note.getBoundingClientRect(),
-        left = x,
-        top = y;
-      note.onpointermove = (event) => {
-        if (!note.hasPointerCapture(event.pointerId)) return;
-        x =
-          left +
-          Math.max(
-            -rect.left,
-            Math.min(innerWidth - rect.right, event.clientX - startX),
-          );
-        y = Math.max(-30, Math.min(65, top + event.clientY - startY));
-        note.style.translate = x + "px " + y + "px";
-      };
-    };
-    note.ondblclick = () => {
-      x = y = 0;
-      note.style.translate = "none";
-    };
   </script>
 </BaseLayout>

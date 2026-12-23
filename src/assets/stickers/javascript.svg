@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82 82">
+  <rect
+    x="4"
+    y="4"
+    width="74"
+    height="74"
+    rx="10"
+    fill="#ffdb29"
+    stroke="white"
+    stroke-width="7"
+  />
+  <text
+    x="21"
+    y="65"
+    font-family="Arial"
+    font-weight="900"
+    font-size="39"
+    fill="#191919"
+  >
+    JS
+  </text>
+</svg>

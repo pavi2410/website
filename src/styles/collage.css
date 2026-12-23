@@ -10,8 +10,12 @@
   font-weight: 400 700;
   font-display: swap;
 }
+html:has(.collage) {
+  overflow-x: clip;
+}
 body:has(.collage) {
   background: #fdfdfb;
+  overflow-x: clip;
 }
 .dark body:has(.collage) {
   background: #202123;
@@ -28,9 +32,8 @@ body:has(.collage) {
   font-variation-settings: "ROND" 60;
   letter-spacing: -0.02em;
   max-width: 780px;
-  padding: 36px 44px 12px;
+  padding: 36px 44px 44px;
   margin: auto;
-  overflow: clip;
 
   h1,
   h2,
@@ -138,6 +141,7 @@ body:has(.collage) {
   }
   .scrap {
     position: relative;
+    z-index: 3;
     flex: none;
     background:
       repeating-linear-gradient(transparent 0 21px, #789ec337 21px 22px),
@@ -379,7 +383,7 @@ body:has(.collage) {
   }
 
   @media (max-width: 620px) {
-    padding: 24px 6% 0;
+    padding: 24px 6% 36px;
     .lead {
       flex-direction: column;
       align-items: start;

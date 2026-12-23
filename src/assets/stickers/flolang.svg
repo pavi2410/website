@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 84">
+  <path
+    d="M7 36C7 19 26 14 39 19C51-2 84 3 89 20C119 11 139 37 123 54C136 75 97 84 84 73C66 84 43 75 40 69C9 78 0 52 7 36Z"
+    fill="#ffa9cf"
+    stroke="white"
+    stroke-width="7"
+  />
+  <text
+    x="66"
+    y="50"
+    font-family="Caveat, cursive"
+    font-size="34"
+    text-anchor="middle"
+    fill="#481c77"
+    font-weight="700"
+  >
+    FloLang
+  </text>
+  <path
+    d="M39 59q29-5 64-3"
+    stroke="#481c77"
+    stroke-width="3"
+    fill="none"
+    stroke-linecap="round"
+  />
+</svg>

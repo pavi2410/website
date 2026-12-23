@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 84">
+  <defs>
+    <linearGradient id="ktgrad1" x2="1" y2=".7">
+      <stop stop-color="#ff872b" />
+      <stop offset=".45" stop-color="#ee33a0" />
+      <stop offset="1" stop-color="#7040ff" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M5 5H79L42 42L79 79H5Z"
+    fill="url(#ktgrad1)"
+    stroke="white"
+    stroke-linejoin="round"
+    stroke-width="8"
+  />
+</svg>

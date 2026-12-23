@@ -1,0 +1,23 @@
+Codi the bee
+MIT App Inventor, Massachusetts Institute of Technology
+https://appinventor.mit.edu/landing_page_assets/logos/ai2-bee.svg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+The website adds a white border and shadow using CSS.
+
+Google Summer of Code logo
+Google, reused from the site's 2020 GSoC post.
+
+Java, Gradle, TypeScript, HTML5, CSS, SolidJS, Vite, Rust, Bun, Node.js,
+PostgreSQL, MongoDB, Redis, AWS and Terraform
+Devicon via @iconify-json/devicon
+https://github.com/devicons/devicon
+See devicon-license.txt for the MIT license.
+
+AWS Lambda
+SVG Logos by Gil Barbara via @iconify-json/logos (CC0)
+https://github.com/gilbarbara/logos
+
+Claude, OpenAI (ChatGPT), Grok and Cursor
+Lobe Icons via @lobehub/icons-static-svg 1.107.0
+https://github.com/lobehub/lobe-icons
+See lobe-icons-license.txt for the MIT license.

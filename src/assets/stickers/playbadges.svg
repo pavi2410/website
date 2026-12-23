@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 143 70">
+  <rect
+    x="4"
+    y="5"
+    width="135"
+    height="60"
+    rx="13"
+    fill="#213433"
+    stroke="white"
+    stroke-width="8"
+  />
+  <path d="M14 36H129V51Q129 55 125 55H18Q14 55 14 51Z" fill="#6aefab" />
+  <text
+    x="72"
+    y="30"
+    text-anchor="middle"
+    font-size="20"
+    font-family="Allo, sans-serif"
+    font-weight="700"
+    fill="white"
+  >
+    PlayBadges
+  </text>
+  <path
+    fill="#143329"
+    d="M0-8 2-3 8-2 4 2 5 7 0 4-5 7-4 2-8-2-2-3Z"
+    transform="translate(26 46)"
+    id="badge-star"
+  />
+  <use href="#badge-star" x="23"/>
+  <use href="#badge-star" x="46"/>
+  <use href="#badge-star" x="69"/>
+  <use href="#badge-star" x="92"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 98">
+  <path
+    d="M49 4 60 15 75 11 80 26 93 34 88 49 93 64 80 72 75 87 60 83 49 94 38 83 23 87 18 72 5 64 10 49 5 34 18 26 23 11 38 15Z"
+    stroke="white"
+    stroke-width="7"
+    stroke-linejoin="round"
+    fill="#ff6421"
+  />
+  <g text-anchor="middle" fill="#301c24">
+    <text
+      x="49"
+      y="56"
+      font-size="33"
+      font-weight="850"
+      font-family="Allo, sans-serif"
+    >
+      1Ki
+    </text>
+    <text x="49" y="71" font-family="monospace" font-size="12">
+      10/24
+    </text>
+  </g>
+</svg>
