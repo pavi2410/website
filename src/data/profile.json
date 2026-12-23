@@ -1,0 +1,60 @@
+{
+  "main": {
+    "name": "Pavitra Golchha",
+    "alias": "pavi2410",
+    "aliasStory": "My birthday is 24 October. Flip 24/10 to 10/24 and you get 1024. Sometimes I think I should go by pavi1Ki.",
+    "description": "Pavitra Golchha’s personal corner of the web. Software projects, programming experiments and writing about things I find interesting.",
+    "greeting": "Hi, I’m Pavitra",
+    "bio": "I like making software for people who make software. Sometimes I get distracted and build a programming language.",
+    "anecdote": [
+      { "text": "It’s happened " },
+      { "text": "once", "href": "/blog/replisp-another-new-language/" },
+      { "text": ". " },
+      {
+        "text": "Twice",
+        "href": "/blog/my-experience-in-building-my-own-programming-languages-for-fun-and-profit/"
+      },
+      { "text": ", actually." }
+    ],
+    "note": { "text": "REPLisp → FloLang", "caption": "one more?" },
+    "socials": [
+      { "name": "GitHub", "href": "https://github.com/pavi2410" },
+      { "name": "X", "href": "https://twitter.com/PavitraGolchha" },
+      { "name": "YouTube", "href": "https://youtube.com/@PavitraGolchha" },
+      { "name": "LinkedIn", "href": "https://linkedin.com/in/pavi2410" },
+      { "name": "Email", "href": "mailto:hello@pavi2410.com" }
+    ],
+    "featured": [
+      {
+        "title": "Kodular",
+        "image": "/collage/Kodular.svg",
+        "copy": "I helped build a way to make Android apps by snapping blocks together."
+      },
+      {
+        "title": "PlayBadges",
+        "image": "/collage/PlayBadges.svg",
+        "copy": "Hundreds of developers use my badges to show live Google Play stats in their READMEs."
+      },
+      {
+        "title": "based",
+        "image": "/collage/based.svg",
+        "copy": "I wanted a database client that got along with Git, so I wrote one in Rust."
+      }
+    ],
+    "experiments": {
+      "jam": {
+        "title": "From the FloLang jam, 2020",
+        "description": "We gave our language a shortcut for adding spaces to a string. I called the example socialDistancing."
+      },
+      "pad": {
+        "title": "One kibibit",
+        "description": "What can you fit in 128 bytes? Here’s a 32 × 32 drawing pad. One bit per pixel."
+      }
+    },
+    "footer": [
+      { "text": "Tools", "href": "https://toolkit.pavi2410.com" },
+      { "text": "Resume", "href": "/resume/" },
+      { "text": "RSS", "href": "/blog/rss.xml" }
+    ]
+  }
+}

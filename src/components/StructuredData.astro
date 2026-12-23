@@ -1,4 +1,8 @@
 ---
+import {getProfile} from "@/data/profile"
+const profile = await getProfile()
+const sameAs = profile.socials.map(s => s.href).filter(url => url.startsWith("https://"))
+
 export interface Props {
   type: 'website' | 'person' | 'article' | 'softwareApplication';
   data: any;
@@ -14,19 +18,14 @@ const structuredData = (() => {
       return {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: data.name || 'Pavitra Golchha',
+        name: data.name || profile.name,
         url: baseUrl,
         description: data.description,
         author: {
           '@type': 'Person',
-          name: 'Pavitra Golchha',
+          name: profile.name,
           url: baseUrl,
-          sameAs: [
-            'https://twitter.com/PavitraGolchha',
-            'https://github.com/pavi2410',
-            'https://linkedin.com/in/pavi2410',
-            'https://youtube.com/@PavitraGolchha'
-          ]
+          sameAs
         }
       };
     
@@ -34,15 +33,10 @@ const structuredData = (() => {
       return {
         '@context': 'https://schema.org',
         '@type': 'Person',
-        name: 'Pavitra Golchha',
+        name: profile.name,
         url: baseUrl,
         image: `${baseUrl}/apple-touch-icon.png`,
-        sameAs: [
-          'https://twitter.com/PavitraGolchha',
-          'https://github.com/pavi2410',
-          'https://linkedin.com/in/pavi2410',
-          'https://youtube.com/@PavitraGolchha'
-        ],
+        sameAs,
         jobTitle: data.jobTitle || 'Software Developer',
         description: data.description
       };
@@ -58,12 +52,12 @@ const structuredData = (() => {
         dateModified: data.modifiedDate || data.publishDate,
         author: {
           '@type': 'Person',
-          name: 'Pavitra Golchha',
+          name: profile.name,
           url: baseUrl
         },
         publisher: {
           '@type': 'Person',
-          name: 'Pavitra Golchha',
+          name: profile.name,
           url: baseUrl
         },
         mainEntityOfPage: {
@@ -89,7 +83,7 @@ const structuredData = (() => {
         },
         author: {
           '@type': 'Person',
-          name: 'Pavitra Golchha',
+          name: profile.name,
           url: baseUrl,
         },
         featureList: data.features,

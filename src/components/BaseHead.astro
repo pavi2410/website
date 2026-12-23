@@ -2,6 +2,11 @@
 import { getImagePath } from "@/integrations/takumi-og";
 import StructuredData from "./StructuredData.astro";
 
+import {getProfile} from "@/data/profile"
+const profile = await getProfile()
+const twitter = profile.socials.find(s=>s.name==="X")
+const twitterHandle = twitter && new URL(twitter.href).pathname.split("/").filter(Boolean)[0]
+
 export interface Props {
   title: string;
   description: string;
@@ -19,7 +24,7 @@ const {
   permalink, 
   publishDate,
   keywords,
-  author = 'Pavitra Golchha',
+  author = profile.name,
   type = 'website',
   structuredData = true,
   noindex = false,
@@ -53,7 +58,7 @@ const openGraphImageUrl = getImagePath({ url, site });
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonicalURL} />
-<meta property="og:site_name" content="Pavitra Golchha" />
+<meta property="og:site_name" content={profile.name} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={openGraphImageUrl} />
@@ -64,7 +69,7 @@ const openGraphImageUrl = getImagePath({ url, site });
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={openGraphImageUrl} />
-<meta property="twitter:creator" content="@PavitraGolchha" />
+{twitterHandle && <meta property="twitter:creator" content={"@" + twitterHandle} />}
 
 {publishDate && (
   <meta property="article:published_time" content={publishDate.toISOString()} />

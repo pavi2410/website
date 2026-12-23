@@ -1,183 +1,189 @@
 ---
-import ProjectsGrid from "@/components/projects/ProjectsGrid";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Tag from "@/components/Tag.astro";
-import SocialButtons from "@/components/SocialButtons.astro";
-import Header from "@/components/Header.astro";
+import Experiments from "@/components/home/Experiments.astro";
+import Stickers from "@/components/home/Stickers.astro";
+import { getCollection } from "astro:content";
+import "@/styles/collage.css";
+import { getProfile } from "@/data/profile";
+import catalog from "@/data/projects.json";
 
-import projectsData from "@/data/projects.json";
-import { Icon } from "astro-icon/components";
+const profile = await getProfile();
+const handle = profile.alias.replace(/\d+$/, "");
+// The physical positions in keycaps.webp stay fixed when links are reordered.
+const keyPositions = {
+  GitHub: 0,
+  X: 25,
+  YouTube: 50,
+  LinkedIn: 75,
+  Email: 100,
+};
+const email = profile.socials.find((link) => link.name === "Email");
+const projects = profile.featured.map((item) => {
+  const project = catalog.find((p) => p.title === item.title);
+  if (!project)
+    throw new Error(
+      `Missing featured project "${item.title}" in projects.json`,
+    );
+  return { ...item, href: project.url };
+});
+
+const posts = (await getCollection("posts", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
+  .slice(0, 3);
+const dates = new Intl.DateTimeFormat("en-GB", {
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const covers = ["rocket.jpg", "clock_motion.png", "text.png"];
 ---
 
 <BaseLayout
-  title="Pavitra Golchha - Software Developer | pavi2410"
-  description="Welcome to Pavitra Golchha's personal website. Discover my projects, blog posts about web development, programming, and technology. Known as pavi2410 online."
+  title={profile.name + " — " + profile.alias}
+  description={profile.description}
+  author={profile.name}
   permalink="/"
-  keywords="Pavitra Golchha, pavi2410, software developer, web development, programming, blog, projects"
 >
-  <Header />
-  <div class="pattern-background dark:text-white overflow-hidden">
-    <!-- Playful Hero Section -->
-    <section
-      class="min-h-[90vh] flex flex-col justify-center items-center px-4 sm:px-6 py-24 sm:py-20 relative"
-    >
-      <!-- Decorative background elements -->
-      <div class="absolute top-1/4 left-10 md:left-1/4 animate-bounce-slow opacity-50 dark:opacity-30 text-6xl hidden sm:block">✨</div>
-      <div class="absolute bottom-1/4 right-10 md:right-1/4 animate-pulse-slow opacity-50 dark:opacity-30 text-5xl hidden sm:block">🚀</div>
-      <div class="absolute top-1/3 right-1/4 -rotate-12 opacity-50 dark:opacity-30 text-6xl hidden sm:block">💡</div>
-      
-      <div class="w-full max-w-4xl mx-auto text-center z-10 relative">
-        
-        <div class="inline-block hover:animate-wiggle cursor-pointer mb-4 sm:mb-6 transition-transform hover:scale-110">
-          <span class="text-6xl md:text-8xl inline-block origin-bottom-right animate-wave">👋</span>
-        </div>
-
-        <h1 class="text-5xl md:text-7xl lg:text-8xl font-bricolage font-black tracking-tight leading-[1.1] sm:leading-[1.1]">
-          <span class="block text-neutral-800 dark:text-neutral-100 mb-2 sm:mb-4">Hello World!</span>
-          <span class="relative inline-block mt-2 sm:mt-4">
-            <span class="absolute -inset-x-2 sm:-inset-x-4 -inset-y-1 sm:-inset-y-2 bg-green-300 dark:bg-green-600 -rotate-2 rounded-xl sm:rounded-2xl -z-10 shadow-lg"></span>
-            <span class="text-green-950 dark:text-white relative z-10">I'm Pavitra</span>
-          </span>
+  <main class="collage">
+    <header>
+      <details>
+        <summary aria-label={"The story behind " + profile.alias}>
+          {handle}
+          <span>{profile.alias.slice(handle.length)}</span>
+        </summary>
+        <p>{profile.aliasStory}</p>
+      </details>
+      <button
+        class="switch"
+        type="button"
+        aria-label="Dark mode"
+        role="switch"
+        aria-checked="false"
+      ></button>
+    </header>
+    <div class="lead" id="about">
+      <div>
+        <h1>
+          {profile.greeting}
+          <span>.</span>
         </h1>
-
-        <div class="mt-12 sm:mt-16 text-xl sm:text-2xl md:text-3xl font-bricolage text-neutral-600 dark:text-neutral-300 font-medium space-y-3 sm:space-y-4 px-2">
-          <p>
-            You might know me as 
-            <span class="relative inline-block mx-1 sm:mx-2 group cursor-crosshair whitespace-nowrap mt-2 sm:mt-0">
-              <span class="absolute -inset-2 bg-blue-200 dark:bg-blue-600/50 rotate-3 rounded-lg -z-10 group-hover:-rotate-2 transition-transform duration-300"></span>
-              <span class="text-blue-700 dark:text-blue-200 font-bold">@pavi2410</span>
-            </span>
-          </p>
-          <p class="text-base sm:text-lg md:text-xl text-neutral-500 dark:text-neutral-400 mt-6 sm:mt-8 max-w-2xl mx-auto italic">
-            "I build things, write things, and occasionally break things."
-          </p>
-        </div>
-
-        <!-- Unconventional Navigation Buttons -->
-        <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-4 sm:gap-6 mt-12 sm:mt-16 font-bricolage text-base sm:text-lg font-bold w-full max-w-sm sm:max-w-none mx-auto">
-          
-          <a href="/blog/" class="group relative block w-full sm:w-auto">
-            <div class="absolute inset-0 bg-yellow-400 rounded-xl sm:rounded-2xl rotate-2 sm:rotate-3 group-hover:rotate-4 sm:group-hover:rotate-6 transition-all duration-300 shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,0.2)]"></div>
-            <div class="relative bg-white dark:bg-neutral-800 border-2 border-neutral-900 dark:border-neutral-600 px-6 py-3 sm:py-4 rounded-xl sm:rounded-2xl group-hover:-translate-y-1 transition-transform duration-300 flex items-center justify-center sm:justify-start gap-2 text-neutral-900 dark:text-white">
-              <Icon name="tabler:writing" class="text-xl sm:text-2xl text-yellow-500" />
-              <span>Read my blogs</span>
-            </div>
+        <p>{profile.bio}</p>
+        <p>
+          {profile.anecdote.map((part) =>
+            part.href ? <a href={part.href}>{part.text}</a> : part.text,
+          )}
+        </p>
+      </div>
+      <div class="scrap" data-drag>
+        {profile.note.text}
+        <svg viewBox="0 0 154 56" aria-hidden="true">
+          <path
+            d="M3 5q22-7 56-3M5 7q33-5 51-4m60 1q19 17-17 24t-55-1m9-6-11 6 9 6"
+            stroke="#2444bf"
+            stroke-width="1.8"
+            fill="none"
+          />
+          <text x="22" y="49" font-size="19" fill="#2444bf">
+            {profile.note.caption}
+          </text>
+        </svg>
+      </div>
+    </div>
+    <div class="keys">
+      <span>come say hi ↝</span>
+      <nav aria-label="Elsewhere">
+        {profile.socials.map(({ name, href }) => (
+          <a
+            href={href}
+            aria-label={name}
+            style={`--position:${keyPositions[name]}%`}
+          >
+            <span></span>
           </a>
-
-          <a href="#about" class="group relative block w-full sm:w-auto">
-            <div class="absolute inset-0 bg-emerald-400 rounded-xl sm:rounded-2xl -rotate-1 sm:-rotate-2 group-hover:-rotate-3 sm:group-hover:-rotate-6 transition-all duration-300 shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,0.2)]"></div>
-            <div class="relative bg-white dark:bg-neutral-800 border-2 border-neutral-900 dark:border-neutral-600 px-6 py-3 sm:py-4 rounded-xl sm:rounded-2xl group-hover:-translate-y-1 transition-transform duration-300 flex items-center justify-center sm:justify-start gap-2 text-neutral-900 dark:text-white">
-              <Icon name="tabler:user-scan" class="text-xl sm:text-2xl text-emerald-500" />
-              <span>About me</span>
-            </div>
+        ))}
+      </nav>
+    </div>
+    <section id="projects">
+      <h2>Things I’ve worked on</h2>
+      {projects.map(({ title: name, href, copy, image }) => (
+        <a href={href}>
+          <img width="180" height="110" src={image} alt="" />
+          <div>
+            <h3>
+              {name} <span>↗</span>
+            </h3>
+            <p>{copy}</p>
+          </div>
+        </a>
+      ))}
+    </section>
+    <section>
+      <h2>Lately, I’ve been writing about…</h2>
+      <div class="covers">
+        {posts.map(({ id, data }, i) => (
+          <a href={`/blog/${id}/`}>
+            <time datetime={data.publishDate.toISOString()}>
+              {dates.format(data.publishDate)}
+            </time>
+            <span>{data.title}</span>
+            <img src={"/collage/" + covers[i]} alt="" loading="lazy" />
           </a>
-
-          <a href="#projects" class="group relative block w-full sm:w-auto">
-            <div class="absolute inset-0 bg-blue-400 rounded-xl sm:rounded-2xl rotate-1 sm:rotate-2 group-hover:rotate-2 sm:group-hover:rotate-4 transition-all duration-300 shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,0.2)]"></div>
-            <div class="relative bg-white dark:bg-neutral-800 border-2 border-neutral-900 dark:border-neutral-600 px-6 py-3 sm:py-4 rounded-xl sm:rounded-2xl group-hover:-translate-y-1 transition-transform duration-300 flex items-center justify-center sm:justify-start gap-2 text-neutral-900 dark:text-white">
-              <Icon name="tabler:code" class="text-xl sm:text-2xl text-blue-500" />
-              <span>My dearest projects</span>
-            </div>
-          </a>
-
-          <a href="/resume/" class="group relative block w-full sm:w-auto">
-            <div class="absolute inset-0 bg-rose-400 rounded-xl sm:rounded-2xl -rotate-2 sm:-rotate-3 group-hover:-rotate-4 sm:group-hover:-rotate-6 transition-all duration-300 shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,0.2)]"></div>
-            <div class="relative bg-white dark:bg-neutral-800 border-2 border-neutral-900 dark:border-neutral-600 px-6 py-3 sm:py-4 rounded-xl sm:rounded-2xl group-hover:-translate-y-1 transition-transform duration-300 flex items-center justify-center sm:justify-start gap-2 text-neutral-900 dark:text-white">
-              <Icon name="tabler:file-cv" class="text-xl sm:text-2xl text-rose-500" />
-              <span>Resume</span>
-            </div>
-          </a>
-          
-        </div>
+        ))}
+      </div>
+      <div class="archive">
+        <a href="/blog/">All writing ↗</a>
       </div>
     </section>
-
-    <!-- Projects Section -->
-    <section
-      class="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-32 relative"
-      id="projects"
-    >
-      <div class="flex flex-col sm:flex-row items-center sm:items-center gap-3 sm:gap-4 mb-10 sm:mb-12 text-center sm:text-left">
-        <h2 class="text-4xl sm:text-5xl font-black font-bricolage">
-          Stuff I've Built
-        </h2>
-        <div class="rotate-6 mt-2 sm:mt-0">
-          <Tag text={`${projectsData.length}+`} />
-        </div>
-      </div>
-      
-      <ProjectsGrid client:visible projects={projectsData} />
-    </section>
-
-    <!-- Connect Section -->
-    <section
-      class="max-w-4xl mx-auto px-4 sm:px-6 py-20 sm:py-32 text-center relative"
-      id="about"
-    >
-      <h2 class="text-3xl sm:text-4xl md:text-5xl font-black font-bricolage mb-6 sm:mb-8">
-        Let's be internet friends!
-      </h2>
-      <p class="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 mb-10 sm:mb-12 font-medium px-2">
-        I'm always down to chat about code, design, or life in general. Drop a hi!
-      </p>
-
-      <SocialButtons />
-
-      <div class="mt-20 sm:mt-24 text-neutral-500 font-bricolage flex flex-col items-center gap-2">
-        <p class="text-base sm:text-lg">See you again! 👋</p>
-        <div class="w-12 sm:w-16 h-1 bg-linear-to-r from-transparent via-neutral-300 dark:via-neutral-700 to-transparent rounded-full"></div>
-      </div>
-    </section>
-  </div>
+    <Experiments {...profile.experiments} />
+    <footer>
+      {profile.footer.map(({ text, href }) => (
+        <a href={href}>{text}</a>
+      ))}
+      {email && <a href={email.href}>{email.name}</a>}
+    </footer>
+    <Stickers />
+  </main>
+  <script>
+    const toggle = document.querySelector<HTMLButtonElement>(".switch")!;
+    const html = document.documentElement;
+    toggle.setAttribute(
+      "aria-checked",
+      String(html.classList.contains("dark")),
+    );
+    toggle.onclick = () => {
+      const dark = html.classList.toggle("dark");
+      toggle.setAttribute("aria-checked", String(dark));
+      localStorage.setItem("theme", dark ? "dark" : "light");
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", dark ? "#202123" : "#fdfdfb");
+    };
+    const note = document.querySelector<HTMLElement>("[data-drag]")!;
+    let x = 0,
+      y = 0;
+    note.onpointerdown = (e) => {
+      note.setPointerCapture(e.pointerId);
+      const startX = e.clientX,
+        startY = e.clientY,
+        rect = note.getBoundingClientRect(),
+        left = x,
+        top = y;
+      note.onpointermove = (event) => {
+        if (!note.hasPointerCapture(event.pointerId)) return;
+        x =
+          left +
+          Math.max(
+            -rect.left,
+            Math.min(innerWidth - rect.right, event.clientX - startX),
+          );
+        y = Math.max(-30, Math.min(65, top + event.clientY - startY));
+        note.style.translate = x + "px " + y + "px";
+      };
+    };
+    note.ondblclick = () => {
+      x = y = 0;
+      note.style.translate = "none";
+    };
+  </script>
 </BaseLayout>
-
-<style>
-  .pattern-background {
-    background-image: url("/bg_light.svg");
-    background-repeat: repeat;
-    background-size: 100%;
-  }
-
-  :global(.dark) .pattern-background {
-    background-image: url("/bg_dark.svg");
-  }
-
-  /* Custom Animations for Playful Feel */
-  @keyframes wave {
-    0%, 100% { transform: rotate(0deg); }
-    25% { transform: rotate(20deg); }
-    50% { transform: rotate(-10deg); }
-    75% { transform: rotate(10deg); }
-  }
-
-  .animate-wave {
-    animation: wave 2.5s infinite;
-  }
-
-  @keyframes wiggle {
-    0%, 100% { transform: rotate(-3deg); }
-    50% { transform: rotate(3deg); }
-  }
-
-  .animate-wiggle {
-    animation: wiggle 1s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
-  }
-
-  .animate-bounce-slow {
-    animation: float 4s ease-in-out infinite;
-  }
-
-  @keyframes fadePulse {
-    0%, 100% { opacity: 0.2; transform: scale(0.9); }
-    50% { opacity: 0.6; transform: scale(1.1); }
-  }
-
-  .animate-pulse-slow {
-    animation: fadePulse 5s ease-in-out infinite;
-  }
-</style>
